@@ -1,0 +1,171 @@
+:root{
+  --bg:#eef1ef;
+  --surface:#ffffff;
+  --surface-2:#e2e7e4;
+  --ink:#1b2422;
+  --ink-soft:#54625d;
+  --accent:#3c6e71;
+  --accent-ink:#ffffff;
+  --line:#c7d0cb;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111615; --surface:#171e1c; --surface-2:#202b28;
+    --ink:#e7ece9; --ink-soft:#9fb0ab; --accent:#6fb8ba;
+    --accent-ink:#0c1514; --line:#2b3734;
+  }
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:24px;
+  padding:40px 20px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"IBM Plex Sans", system-ui, sans-serif;
+}
+
+/* index.html */
+h1{
+  font-family:"IBM Plex Serif", serif;
+  font-weight:600;
+  font-size:28px;
+  margin:0 0 8px;
+}
+body > a{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:14px;
+  letter-spacing:.04em;
+  color:var(--accent);
+  text-decoration:none;
+  border-bottom:1px solid var(--line);
+  padding:6px 0;
+}
+body > a:hover{ border-color:var(--accent); }
+body > br{ display:none; } /* les <a> s'empilent déjà via flex */
+
+#intro{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:10px;
+  margin-bottom:8px;
+}
+#intro label{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+#intro input{
+  font-family:"IBM Plex Sans", sans-serif;
+  font-size:14px;
+  width:240px;
+  padding:10px 14px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:var(--surface);
+  color:var(--ink);
+}
+#intro input:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+}
+
+/* phase2 / phase3 : texte + bouton start */
+#text{
+  text-align:center;
+  max-width:480px;
+}
+#text p{
+  color:var(--ink-soft);
+  line-height:1.6;
+}
+button, #text button{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  background:var(--accent);
+  color:var(--accent-ink);
+  border:1px solid var(--accent);
+  border-radius:4px;
+  padding:12px 22px;
+  cursor:pointer;
+}
+button:hover{ filter:brightness(1.08); }
+
+/* phase2 / phase3 : les deux images côte à côte */
+#imgsHolder{
+  display:flex;
+  gap:16px;
+}
+#imgsHolder img{
+  width:260px;
+  height:260px;
+  object-fit:contain;
+  background:#ffffff;
+  padding:10px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  cursor:pointer;
+  transition:border-color .15s ease, transform .1s ease;
+}
+#imgsHolder img:hover{
+  border-color:var(--accent);
+  transform:translateY(-2px);
+}
+
+#end a, #Question a{
+  font-family:"IBM Plex Mono", monospace;
+  color:var(--accent);
+}
+
+/* phase1 : image plein écran */
+#base{
+  width:min(80vw, 520px);
+  height:min(80vh, 520px);
+  background:#ffffff;
+  padding:20px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  object-fit:contain;
+}
+#Question p{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:13px;
+  color:var(--ink-soft);
+  text-align:center;
+  max-width:480px;
+}
+
+.scale{
+  display:flex;
+  gap:10px;
+}
+.scale button{ flex:1; }
+
+/* rapport final (phase 3) */
+#report{
+  font-family:"IBM Plex Mono", monospace;
+  font-size:12px;
+  line-height:1.6;
+  text-align:left;
+  background:var(--surface-2);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:18px 20px;
+  max-width:480px;
+  overflow:auto;
+  margin:0 0 16px;
+}
+@media print{
+  #printBtn{ display:none; }
+}
